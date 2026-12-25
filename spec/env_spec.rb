@@ -25,6 +25,14 @@ describe Anyway::Env, type: :config do
     end
   end
 
+  it "loads the values written by .from_hash" do
+    data = {"ids" => [1, 2], "meta" => {"names" => %w[a b], "size" => 2}}
+    env_hash = described_class.from_hash(data, prefix: "TESTO")
+
+    expect(env_hash).to eq("TESTO_IDS" => "1,2", "TESTO_META__NAMES" => "a,b", "TESTO_META__SIZE" => "2")
+    with_env(env_hash) { expect(env.fetch("TESTO")).to eq(data) }
+  end
+
   it "loads array values", :aggregate_failures do
     with_env(
       "TESTO_DATA__IDS" => "1,2, 3",
