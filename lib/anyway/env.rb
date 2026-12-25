@@ -15,7 +15,7 @@ module Anyway
           if value.is_a?(Hash)
             from_hash(value, prefix: "#{prefix_with_key}_", memo:)
           else
-            memo[prefix_with_key] = value.to_s
+            memo[prefix_with_key] = value.is_a?(Array) ? value.join(",") : value.to_s
           end
         end
 
