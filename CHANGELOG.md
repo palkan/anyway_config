@@ -2,6 +2,8 @@
 
 ## master
 
+- Fix `Config#as_env` for arrays: return `"1,2,3"` instead of `"[1, 2, 3]"`. ([@vikashagarwal][])
+
 ## 2.9.1 (2026-10-21)
 
 - Add an agent skill (`skills/anyway-config`) with guidance on organizing configuration in Rails apps. ([@palkan][])
@@ -640,3 +642,4 @@ No we're dependency-free!
 [@klondaiker]: https://github.com/klondaiker
 [@ardecvz]: https://github.com/ardecvz
 [@SAY-5]: https://github.com/SAY-5
+[@vikashagarwal]: https://github.com/vikashagarwal
