@@ -3,7 +3,7 @@ name: Lint Ruby
 on:
   push:
     branches:
-    - master
+      - master
   pull_request:
 
 jobs:
@@ -12,14 +12,14 @@ jobs:
     env:
       BUNDLE_GEMFILE: "gemfiles/rubocop.gemfile"
     steps:
-    - uses: actions/checkout@v2
-    - uses: ruby/setup-ruby@v1
-      with:
-        ruby-version: 3.1
-        bundler-cache: true
-    - name: Lint Ruby code with RuboCop
-      run: |
-        bundle exec rubocop
+      - uses: actions/checkout@v6
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 4.0
+          bundler-cache: true
+      - name: Lint Ruby code with RuboCop
+        run: |
+          bundle exec rubocop
   steep:
     runs-on: ubuntu-latest
     env:
@@ -29,19 +29,19 @@ jobs:
       CI: true
     strategy:
       matrix:
-        ruby: ["3.2"]
+        ruby: ["4.1"]
     steps:
-    - uses: actions/checkout@v3
-    - uses: ruby/setup-ruby@v1
-      with:
-        ruby-version: ${{ matrix.ruby }}
-        bundler-cache: true
-    - name: Install RBS collection
-      run: |
-        bundle exec rbs collection install
-    - name: Generate RBS for test config
-      run: |
-        bundle exec rake rbs:generate
-    - name: Run Steep
-      run: |
-        bundle exec rake steep
+      - uses: actions/checkout@v6
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler-cache: true
+      - name: Install RBS collection
+        run: |
+          bundle exec rbs collection install
+      - name: Generate RBS for test config
+        run: |
+          bundle exec rake rbs:generate
+      - name: Run Steep
+        run: |
+          bundle exec rake steep

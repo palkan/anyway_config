@@ -47,7 +47,7 @@ module Anyway
         end
       end
 
-      def schemaful?() = true
+      def schemaful? = true
 
       private
 

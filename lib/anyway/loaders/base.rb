@@ -15,11 +15,11 @@ module Anyway
         @local = local
       end
 
-      def use_local?() = @local == true
+      def use_local? = @local == true
 
       # Whether this loader supports strict schema (so we can warn or raise on
       # unknown attributes)
-      def schemaful?() = false
+      def schemaful? = false
     end
   end
 end

@@ -22,8 +22,6 @@ gems:
     ignore: true
   - name: steep
     ignore: true
-  - name: nokogiri
-    ignore: true
   - name: parallel
     ignore: true
   - name: ast
@@ -43,6 +41,11 @@ gems:
   - name: activestorage
     ignore: true
   - name: actionmailbox
+    ignore: true
+  # Mail 2.8 signatures reference Array::_Rand, missing in RBS 3.10.
+  - name: mail
+    ignore: true
+  - name: actionmailer
     ignore: true
   - name: actiontext
     ignore: true

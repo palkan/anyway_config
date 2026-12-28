@@ -56,13 +56,13 @@ module Anyway
         end
       end
 
-      def each(&block)
-        registry.each(&block)
+      def each(&)
+        registry.each(&)
       end
 
-      def keys() = registry.map(&:first)
+      def keys = registry.map(&:first)
 
-      def freeze() = registry.freeze
+      def freeze = registry.freeze
 
       private
 

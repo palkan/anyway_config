@@ -7,7 +7,7 @@ module Anyway
 
     using(Module.new do
       refine Thread::Backtrace::Location do
-        def path_lineno() = "#{path}:#{lineno}"
+        def path_lineno = "#{path}:#{lineno}"
       end
     end)
 
@@ -78,9 +78,9 @@ module Anyway
         value.keep_if(...)
       end
 
-      def clear() = value.clear
+      def clear = value.clear
 
-      def trace?() = type == :trace
+      def trace? = type == :trace
 
       def to_h
         if trace?
@@ -90,7 +90,7 @@ module Anyway
         end
       end
 
-      def dup() = self.class.new(type, value.dup, **source)
+      def dup = self.class.new(type, value.dup, **source)
 
       def pretty_print(q)
         if trace?
@@ -146,7 +146,7 @@ module Anyway
         (Thread.current[:__anyway__trace_stack__] ||= [])
       end
 
-      def current_trace() = trace_stack.last
+      def current_trace = trace_stack.last
 
       alias_method :tracing?, :current_trace
 

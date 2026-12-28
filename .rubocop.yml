@@ -1,6 +1,5 @@
 require:
   - standard/cop/block_single_line_braces
-  - ruby-next/rubocop
 
 inherit_gem:
   standard: config/base.yml
@@ -10,17 +9,17 @@ inherit_from:
 
 AllCops:
   Exclude:
-    - 'bin/*'
-    - 'tmp/**/*'
-    - 'Gemfile'
-    - 'vendor/**/*'
-    - 'gemfiles/**/*'
-    - 'lib/.rbnext/**/*'
-    - 'lib/generators/**/templates/*.rb'
+    - "bin/*"
+    - "tmp/**/*"
+    - "Gemfile"
+    - "vendor/**/*"
+    - "gemfiles/**/*"
+    - "lib/.rbnext/**/*"
+    - "lib/generators/**/templates/*.rb"
   DisplayCopNames: true
   SuggestExtensions: false
   NewCops: disable
-  TargetRubyVersion: next
+  TargetRubyVersion: 3.2
 
 Standard/BlockSingleLineBraces:
   Enabled: false
@@ -32,11 +31,4 @@ Lint/RedundantRequireStatement:
   Enabled: false
 
 Lint/ItWithoutArgumentsInBlock:
-  Enabled: false
-
-# Doesn't work in Ruby 3.3.0 https://bugs.ruby-lang.org/issues/20090
-Style/ArgumentsForwarding:
-  Enabled: false
-
-Style/ItBlockParameter:
   Enabled: false

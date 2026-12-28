@@ -3,7 +3,7 @@ name: Build
 on:
   push:
     branches:
-    - master
+      - master
   pull_request:
 
 jobs:
@@ -19,53 +19,42 @@ jobs:
       fail-fast: false
       matrix:
         ruby: ["3.3"]
-        gemfile: [
-          "gemfiles/rails8.gemfile"
-        ]
-        rbs: ['false']
+        gemfile: ["gemfiles/rails8.gemfile"]
+        rbs: ["false"]
         include:
-        - ruby: "4.0"
-          gemfile: "Gemfile"
-          rbs: 'true'
-        - ruby: "4.0"
-          gemfile: "gemfiles/railsmaster.gemfile"
-        - ruby: "3.4"
-          gemfile: "Gemfile"
-          rbs: 'true'
-        - ruby: "3.2"
-          gemfile: "Gemfile"
-          rbs: 'false'
-        - ruby: "3.1"
-          gemfile: "gemfiles/rails6.gemfile"
-          rbs: 'false'
-        - ruby: "3.4"
-          gemfile: "gemfiles/railsmaster.gemfile"
-          rbs: 'false'
-        - ruby: "2.7"
-          gemfile: "gemfiles/rails6.gemfile"
-          rbs: 'false'
+          - ruby: "4.1"
+            gemfile: "Gemfile"
+            rbs: "true"
+          - ruby: "4.0"
+            gemfile: "gemfiles/railsmaster.gemfile"
+          - ruby: "3.4"
+            gemfile: "Gemfile"
+            rbs: "true"
+          - ruby: "3.4"
+            gemfile: "gemfiles/railsmaster.gemfile"
+            rbs: "false"
     steps:
-    - uses: actions/checkout@v3
-    - uses: ruby/setup-ruby@v1
-      with:
-        ruby-version: ${{ matrix.ruby }}
-        bundler-cache: true
-    - name: Run Ruby Next
-      run: bundle exec rake nextify
-    - name: Run RSpec
-      run: |
-        bundle exec rake spec
-    - name: Run RSpec without rails
-      run: |
-        bundle exec rake spec:norails
-    - name: Run Rails autoload tests
-      run: |
-        bundle exec rake spec:autoload
-    - name: Run RSpec with RBS runtime checks
-      if: matrix.rbs == 'true'
-      env:
-        # RBS adds method aliases
-        VERIFY_RESERVED: 0
-      run: |
-        bundle exec rbs collection install
-        bundle exec rake spec:rbs -- --force-color
+      - uses: actions/checkout@v6
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler-cache: true
+      - name: Run Ruby Next
+        run: bundle exec rake nextify
+      - name: Run RSpec
+        run: |
+          bundle exec rake spec
+      - name: Run RSpec without rails
+        run: |
+          bundle exec rake spec:norails
+      - name: Run Rails autoload tests
+        run: |
+          bundle exec rake spec:autoload
+      - name: Run RSpec with RBS runtime checks
+        if: matrix.rbs == 'true'
+        env:
+          # RBS adds method aliases
+          VERIFY_RESERVED: 0
+        run: |
+          bundle exec rbs collection install
+          bundle exec rake spec:rbs -- --force-color

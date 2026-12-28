@@ -2,6 +2,8 @@
 
 ## master
 
+## 2.10.0 (2026-12-28)
+
 - Fix `Config#as_env` for arrays: return `"1,2,3"` instead of `"[1, 2, 3]"`. ([@vikashagarwal][])
 
 ## 2.9.1 (2026-10-21)
