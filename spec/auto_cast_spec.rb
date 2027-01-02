@@ -24,6 +24,11 @@ describe Anyway::AutoCast do
 
     expect(described_class.call("1.5")).to eq 1.5
 
+    expect(described_class.call("-1")).to eq(-1)
+    expect(described_class.call("-1.5")).to eq(-1.5)
+    expect(described_class.call("-1, 2")).to eq [-1, 2]
+    expect(described_class.call("1-2")).to eq "1-2"
+
     expect(described_class.call("'localhost'")).to eq "localhost"
 
     expect(described_class.call("localhost")).to eq "localhost"
