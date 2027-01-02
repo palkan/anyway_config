@@ -22,9 +22,9 @@ module Anyway
           false
         when /\A(nil|null)\z/i
           nil
-        when /\A\d+\z/
+        when /\A-?\d+\z/
           val.to_i
-        when /\A\d*\.\d+\z/
+        when /\A-?\d*\.\d+\z/
           val.to_f
         when /\A['"].*['"]\z/
           val.gsub(/(\A['"]|['"]\z)/, "")

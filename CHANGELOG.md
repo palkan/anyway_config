@@ -2,6 +2,8 @@
 
 ## master
 
+- Auto-cast negative numbers: `"-1"` is now `-1`, not a string. ([@vikashagarwal][])
+
 ## 2.10.0 (2026-12-28)
 
 - Fix `Config#as_env` for arrays: return `"1,2,3"` instead of `"[1, 2, 3]"`. ([@vikashagarwal][])
